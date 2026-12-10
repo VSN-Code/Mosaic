@@ -97,17 +97,28 @@ The full list of tools and shortcuts is in the **[User guide](USER-GUIDE.md)**.
 
 ## Getting Mosaic
 
-Ready-made downloads, when available, are on the [Releases](../../releases) page. You can also
+**[Download the latest version from the Releases page](../../releases/latest).** Pick the file for your device:
+
+| You have | Download |
+|---|---|
+| Windows 10 or 11, and want it installed | **Mosaic Windows Installer** (`Mosaic-Windows-Installer-<version>.exe`) |
+| Windows 10 or 11, no installing (e.g. on a USB stick) | **Mosaic Windows Portable** (`Mosaic-Windows-Portable-<version>.zip`) |
+| Ubuntu, Debian, Mint or Pop!_OS | **Mosaic Linux for Ubuntu and Debian** (`Mosaic-Linux-Ubuntu-Debian-<version>.deb`) |
+| Any other Linux | **Mosaic Linux AppImage** (`Mosaic-Linux-<version>.AppImage`) |
+| An Android phone or tablet | **Mosaic Android App** (`Mosaic-Android-<version>.apk`) |
+
+`SHA256SUMS.txt` on the same page lets you check that a download arrived complete. You can also
 [build Mosaic yourself](#building-from-source).
 
 ### Windows 10 and 11
 
 **Portable (no installing):**
-1. Unzip or copy the `Mosaic-portable` folder wherever you like, for example `D:\Tools\Mosaic` or a USB stick.
-2. Double-click **`Mosaic.exe`**.
+1. Unzip **`Mosaic-Windows-Portable-<version>.zip`** wherever you like, for example `D:\Tools` or a USB stick.
+   You get a `Mosaic` folder.
+2. Double-click **`Mosaic.exe`** inside it.
 
 **Installer:**
-1. Double-click **`Mosaic-Setup.exe`**.
+1. Double-click **`Mosaic-Windows-Installer-<version>.exe`**.
 2. Choose a folder. By default it's `C:\Users\<you>\Mosaic`, but any folder you can save files in works.
 3. Mosaic gets a Start menu entry and a desktop shortcut. Double-clicking `.mosaicpreset`, `.mosaicboard` and
    `.mosaictheme` files then opens them in Mosaic.
@@ -126,9 +137,9 @@ folders file search may look in, and add a sample board. Open it again any time:
 
 There are two files; use one:
 
-- **`Mosaic_<version>_amd64.deb`** for Ubuntu, Mint, Pop!_OS or Debian. Double-click it (or run
-  `sudo apt install ./Mosaic_<version>_amd64.deb`), then open Mosaic from the applications menu.
-- **`Mosaic-<version>-x86_64.AppImage`** for any other distribution. Allow it to run (Properties → Permissions →
+- **`Mosaic-Linux-Ubuntu-Debian-<version>.deb`** for Ubuntu, Mint, Pop!_OS or Debian. Double-click it (or run
+  `sudo apt install ./Mosaic-Linux-Ubuntu-Debian-<version>.deb`), then open Mosaic from the applications menu.
+- **`Mosaic-Linux-<version>.AppImage`** for any other distribution (64-bit). Allow it to run (Properties → Permissions →
   "Allow executing", or `chmod +x`), then double-click it. If nothing happens, install FUSE (`libfuse2t64` on
   Ubuntu 24.04+, `libfuse2` on older ones).
 
@@ -138,7 +149,7 @@ instead), OneDrive status and the Everything search.
 
 ### Android phone or tablet
 
-Copy **`Mosaic-<version>.apk`** to the phone and tap it in the Files app. The first time, Android asks you to allow
+Copy **`Mosaic-Android-<version>.apk`** to the phone (or download it on the phone) and tap it in the Files app. The first time, Android asks you to allow
 installing apps from that source; allow it, then tap Install (and "Install anyway" if Play Protect asks). Android 8
 or newer.
 
@@ -173,7 +184,7 @@ Your own files (videos, `.blend` files and so on) are never copied or changed un
 a board never touches the file it points to.
 
 **Uninstalling keeps your data.** The uninstaller removes the program but leaves `data\`, `logs\` and the caches,
-so installing again later brings everything back. Updating works the same way: run a newer `Mosaic-Setup.exe` over
+so installing again later brings everything back. Updating works the same way: run a newer Windows Installer over
 the old installation.
 
 ---

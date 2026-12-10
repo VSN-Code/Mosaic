@@ -18,6 +18,8 @@ extraResources:
   - from: out/connector
     to: connector
 asar: true
+# Mosaic never updates itself: no update-check settings in the builds
+publish: null
 electronFuses:
   runAsNode: true
   enableNodeOptionsEnvironmentVariable: false
