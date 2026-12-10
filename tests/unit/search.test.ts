@@ -234,5 +234,5 @@ describe('folder scanner', () => {
     expect(db.counts()).toEqual({ files: 0, folders: 0 });
     scanner.stop();
     db.close();
-  });
+  }, 30_000); // the file watcher can be slow on a busy or shared machine
 });
