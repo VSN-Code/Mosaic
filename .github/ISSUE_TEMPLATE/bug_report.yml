@@ -1,0 +1,44 @@
+name: Bug report
+description: Something in Mosaic doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report this! Security problems? Please use the Security tab instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a board
+        2. ...
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where
+      options: [Windows (portable), Windows (installer), Linux (AppImage), Linux (.deb), Android, Built from source]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Mosaic version
+      placeholder: e.g. 1.0.0
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostic info
+      description: Settings → Help → Copy diagnostic info. It has no card text and no personal file names, but please read it before posting.
+      render: text
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: If it's something you can see, a screenshot helps a lot. Check that it shows nothing private.

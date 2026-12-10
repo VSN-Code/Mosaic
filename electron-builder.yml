@@ -1,0 +1,72 @@
+# Packaging (npm run dist): release/Mosaic-portable/ (a folder: run Mosaic.exe) and release/Mosaic-Setup.exe;
+# npm run dist:linux: release/linux/ (an AppImage and a .deb).
+# Mosaic keeps its data next to Mosaic.exe in both, so the installer installs into a folder the user owns.
+appId: app.mosaic.boards
+productName: Mosaic
+executableName: Mosaic
+copyright: Mosaic
+directories:
+  output: release/build
+  buildResources: build
+files:
+  - out/main/**
+  - out/preload/**
+  - out/renderer/**
+  - package.json
+extraResources:
+  # the Claude connector, run by Mosaic.exe itself as Node (needs the RunAsNode fuse, kept on below)
+  - from: out/connector
+    to: connector
+asar: true
+electronFuses:
+  runAsNode: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  onlyLoadAppFromAsar: true
+  enableEmbeddedAsarIntegrityValidation: false
+  enableCookieEncryption: false
+win:
+  target:
+    - target: dir
+      arch: x64
+    - target: nsis
+      arch: x64
+  icon: build/icon.ico
+  signAndEditExecutable: true
+  # no code-signing certificate: Windows may show "unknown publisher" the first time
+# Linux (npm run dist:linux, built on Linux or in WSL): an AppImage that runs on any distribution and a .deb
+# for Ubuntu, Debian, Mint and Pop!_OS. A Linux program can't write next to itself, so Mosaic keeps its
+# data in ~/Mosaic there (see src/main/portable.ts).
+linux:
+  target:
+    - target: AppImage
+      arch: x64
+    - target: deb
+      arch: x64
+  executableName: mosaic
+  icon: build/icon.png
+  category: Office
+  synopsis: Visual boards for your ideas, projects and files
+  description: Mosaic is a local visual board app. Notes, pictures, links, to-do lists and your real files and folders on boards, all kept on your own computer.
+  maintainer: Mosaic
+  syncDesktopName: true
+appImage:
+  artifactName: Mosaic-${version}-x86_64.AppImage
+deb:
+  artifactName: Mosaic_${version}_amd64.deb
+  packageName: mosaic
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Mosaic
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  artifactName: Mosaic-Setup.${ext}
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  include: build/installer.nsh
+  uninstallDisplayName: Mosaic

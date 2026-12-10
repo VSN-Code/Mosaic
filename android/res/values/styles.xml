@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- dark from the first moment, so opening Mosaic doesn't flash white -->
+    <style name="MosaicTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/mosaic_bg</item>
+        <item name="android:colorPrimary">@color/mosaic_bg</item>
+        <item name="android:colorAccent">@color/mosaic_accent</item>
+        <item name="android:statusBarColor">@color/mosaic_bg</item>
+        <item name="android:navigationBarColor">@color/mosaic_bg</item>
+    </style>
+    <color name="mosaic_bg">#1B1C21</color>
+    <color name="mosaic_accent">#7C8CFF</color>
+</resources>

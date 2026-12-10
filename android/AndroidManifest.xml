@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Mosaic for Android. No permissions at all: no internet, no contacts, no storage access.
+  Files only come in or go out when the person picks them in Android's own file screens.
+  allowBackup is off so boards are never copied to a cloud backup; hasFragileUserData lets Android ask
+  "keep app data?" when Mosaic is uninstalled.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.mosaic.board">
+    <application
+        android:label="Mosaic"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:hasFragileUserData="true"
+        android:usesCleartextTraffic="false"
+        android:supportsRtl="true"
+        android:theme="@style/MosaicTheme">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

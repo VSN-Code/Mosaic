@@ -1,0 +1,15 @@
+node_modules/
+out/
+dist/
+release/
+.mosaic-dev/
+test-output/
+playwright-report/
+test-results/
+*.log
+.env
+.claude/settings.local.json
+.android-signing/
+
+# words the open-source export must never contain (scripts/export-open-source.mjs)
+.private-words

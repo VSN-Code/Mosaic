@@ -1,0 +1,22 @@
+name: Feature idea
+description: Suggest something Mosaic could do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: Describe the problem or the situation first, then the idea.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could Mosaic help?
+  - type: checkboxes
+    id: local
+    attributes:
+      label: Mosaic stays local
+      options:
+        - label: This idea works without an account, a server or sending data anywhere.
+          required: true
